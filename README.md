@@ -6,9 +6,10 @@
   <sub>This is my name as a sound. <a href="https://davidliu.io/listen/"><b>▶ Play it in the listening room</b></a> (<a href="spectrogram/make_name.py">how it's made</a>)</sub>
 </p>
 
-### Hi, I'm David 🎛️
+### Hi, I'm David
 
-I study **Electrical & Computer Engineering + Music Technology** (BXA) at Carnegie Mellon. I TA *Intro to Computer Music*, do research with Prof. Chris Donahue, and spend most of my time on machine learning for audio and music.
+I study **Electrical & Computer Engineering + Music Technology** (BXA) at Carnegie Mellon University. 
+I am the TA for [*Intro to Computer Music*](https://www.cs.cmu.edu/~15322/course/home.html), do research with Prof. Chris Donahue, and spend most of my time on machine learning for audio and music.
 
 ### ▶ Now playing: my last year of commits
 
