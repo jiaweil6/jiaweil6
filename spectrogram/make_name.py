@@ -155,7 +155,7 @@ for s in ax.spines.values():
     s.set_color("#333")
 ax.set_xlabel("time (s)", color=AMBER, fontsize=9)
 ax.set_ylabel("freq (kHz)", color=AMBER, fontsize=9)
-ax.set_title("● SPECTRUM ANALYZER   david-liu.wav   44.1 kHz   2048-pt STFT   slope 4.5 dB/oct",
+ax.set_title("● SPECTRUM ANALYZER   david-liu.wav",
              color=GREEN, loc="left", fontsize=10, pad=8)
 fig.tight_layout()
 fig.savefig(f"{OUT}.png", facecolor=PANEL)

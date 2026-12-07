@@ -51,7 +51,7 @@ def render_svg(grid, first, last, total, dur):
         p.append(f'<circle cx="{sx}" cy="{sy}" r="6" fill="#2a2a2a" stroke="#444"/><path d="M{sx-4} {sy}h8" stroke="#111" stroke-width="1.6"/>')
     p.append(f'<circle cx="40" cy="36" r="4" fill="{GREEN}" filter="url(#glow)"><animate attributeName="opacity" values="1;.25;1" dur="{60/BPM*2:.3f}s" repeatCount="indefinite"/></circle>')
     p.append(f'<text x="52" y="41" fill="{AMBER}" font-size="15" font-weight="700" letter-spacing="3" filter="url(#glow)">CONTRIB-SYNTH</text>')
-    p.append(f'<text x="{W-36}" y="41" fill="#888" font-size="11" text-anchor="end">{BPM} BPM · PIANO GENIE JAZZ · {total} CONTRIBUTIONS</text>')
+    p.append(f'<text x="{W-36}" y="41" fill="#888" font-size="11" text-anchor="end">{total} CONTRIBUTIONS</text>')
     for day, lab in enumerate("SMTWTFS"):
         y = y0 + (6 - day) * ch
         p.append(f'<text x="{x0-14}" y="{y+11}" fill="#777" font-size="10" text-anchor="middle">{lab}</text>')
@@ -78,7 +78,6 @@ def render_svg(grid, first, last, total, dur):
     )
     p.append(f'<text x="{x0}" y="{H-24}" fill="#777" font-size="10">{first}</text>')
     p.append(f'<text x="{gx1}" y="{H-24}" fill="#777" font-size="10" text-anchor="end">{last}</text>')
-    p.append(f'<text x="{(x0+gx1)/2}" y="{H-24}" fill="#555" font-size="10" text-anchor="middle">one column = one week = one eighth note</text>')
     p.append("</svg>")
     return "\n".join(p), notes
 
