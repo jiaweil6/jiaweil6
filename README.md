@@ -6,7 +6,7 @@
 
 # **Hi, I'm David**
 
-I study Electrical & Computer Engineering and Music Technology at Carnegie Mellon in Pittsburgh. I work on audio signal processing and machine learning for music. More at [davidliu.io](https://davidliu.io).
+I study Electrical & Computer Engineering and Music Technology at Carnegie Mellon University. I work on audio signal processing and machine learning for music. More at [davidliu.io](https://davidliu.io).
 
 ### ▶ My last year of commits
 
