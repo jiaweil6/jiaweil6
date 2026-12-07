@@ -1,8 +1,9 @@
 """Write a .wav whose spectrogram spells a name, plus a dark 'studio' render of that spectrogram.
 
-Each letter is one note of a melody in A minor, made by additive synthesis: the note's low
-harmonics (under F_BODY) give it its pitch and body, and the harmonics inside the text band sound
-only where the letter is drawn, so the letters appear as evenly spaced horizontal stripes.
+Each letter is a gently strummed guitar chord, made by additive synthesis: every string is a
+plucked tone whose partials decay (the high ones faster), strummed low to high. The partials below
+F_LO always sound; the ones inside the text band sound only where the letter is drawn, so the
+letters appear as stripes that fade a little toward their right edge as each strum rings out.
 
 Usage: python make_name.py ["DAVID LIU"] [font.ttf]
 """
@@ -23,11 +24,15 @@ FONT = sys.argv[2] if len(sys.argv) > 2 else "/System/Library/Fonts/Supplemental
 OUT = Path(__file__).parent / "david-liu"
 
 SR, NFFT, HOP = 44100, 2048, 512
-DUR = 6.0
+DUR = 8.0
 F_LO, F_HI, F_SHOW = 2000, 12000, 14000  # text band, and top of the plot
-F_BODY = 1000  # the notes' low harmonics stay under this
-# one note per letter (spaces rest), cycled if the text is longer: A3 C4 E3 G3 A3 | E3 G3 A2
-MELODY = [220.0, 261.63, 164.81, 196.0, 220.0, 164.81, 196.0, 110.0]
+# one open-position chord per letter (spaces let the last chord ring), cycled if the text is longer:
+# Am Fmaj7 C G Am | Fmaj7 G Am, as MIDI notes low string to high
+AM, FMAJ7, C, G = [45, 52, 57, 60, 64], [53, 57, 60, 64], [48, 52, 55, 60, 64], [43, 47, 50, 55, 62, 67]
+CHORDS = [AM, FMAJ7, C, G, AM, FMAJ7, G, AM]
+STRUM = 0.035     # s between strings, a slow downstroke
+PLUCK = 0.13      # pluck position along the string (shapes the partial amplitudes)
+INHARM = 1e-5     # string stiffness: partial k sits at k*f0*sqrt(1 + INHARM*k^2)
 AMBER, GREEN, PANEL = "#ffb000", "#39ff14", "#0b0b0b"
 
 font = ImageFont.truetype(FONT, 200)
@@ -62,36 +67,34 @@ n = n_frames * HOP
 t = np.arange(n) / SR
 frame_t = np.arange(n_frames) * HOP / SR
 to_sec = lambda x: (x - L + PAD) / IMG_W * n_frames * HOP / SR  # glyph x (font px) -> time
-body, letters = np.zeros(n), np.zeros(n)
-notes = iter(MELODY * len(TEXT))
-for i, ch in enumerate(TEXT):
-    if ch == " ":
-        continue
-    f0 = next(notes)
-    end = to_sec(font.getlength(TEXT[: i + 1])) if i + 1 < len(TEXT) else DUR  # note lasts until the next letter
-    seg = slice(int(to_sec(font.getlength(TEXT[:i])) * SR), int(min(end, DUR) * SR))
-    ts = t[seg]
-    edges = fade(len(ts))
-    # body: the low harmonics, plucked (fast attack, decay to a sustain)
-    lt = ts - ts[0]
-    env = (1 - np.exp(-lt / 0.008)) * (0.4 + 0.6 * np.exp(-lt / 0.25)) * edges
-    for k in range(1, int(F_BODY / f0) + 1):
-        body[seg] += env * np.sin(2 * np.pi * k * f0 * ts) / k**1.5
-    # letters: each harmonic in the band sounds wherever the letter covers its frequency
-    for k in range(int(np.ceil(F_LO / f0)), int(F_HI / f0) + 1):
-        gate = np.interp(ts, frame_t, mask[int(round(k * f0 * NFFT / SR))])
-        letters[seg] += edges * gate * (k * f0 / F_LO) ** -0.5 * np.sin(2 * np.pi * k * f0 * ts)
-
-# a soft A-minor pad under everything, and a short room reverb on the low parts only (on the
-# letters it would smear them to the right)
-swell = 0.5 - 0.5 * np.cos(2 * np.pi * t / DUR)
-pad = swell * sum(a * np.sin(2 * np.pi * f * t) for f, a in [(55, 1), (110, 0.5), (164.81, 0.3)])
-norm = lambda x: x / np.abs(x).max()
-low = 0.55 * norm(body) + 0.15 * norm(pad)
 rng = np.random.default_rng(0)
-ir = rng.standard_normal(int(1.2 * SR)) * np.exp(-np.arange(int(1.2 * SR)) / SR / 0.3)
+low, letters = np.zeros(n), np.zeros(n)
+starts = [(i, to_sec(font.getlength(TEXT[:i]))) for i, ch in enumerate(TEXT) if ch != " "]
+for (i, t0), (_, t1), chord in zip(starts, starts[1:] + [(None, DUR)], CHORDS * len(TEXT)):
+    for j, midi in enumerate(chord):  # each string rings until the next strum damps it
+        f0 = 440 * 2 ** ((midi - 69) / 12)
+        seg = slice(int((t0 + j * STRUM + rng.uniform(0, 0.008)) * SR), int(min(t1, DUR) * SR))
+        ts = t[seg]
+        lt = ts - ts[0]
+        vel = rng.uniform(0.75, 1.0)
+        edges = fade(len(ts), 25)
+        for k in range(1, 400):
+            f = k * f0 * np.sqrt(1 + INHARM * k * k)
+            if f > F_HI:
+                break
+            amp = vel * (abs(np.sin(np.pi * k * PLUCK)) + 0.05) / k
+            env = edges * (1 - np.exp(-lt / 0.004)) * np.exp(-lt * (1 + f / 4000) / 2.2)
+            tone = amp * env * np.sin(2 * np.pi * f * ts + rng.uniform(0, 2 * np.pi))
+            if f < F_LO:
+                low[seg] += tone
+            else:
+                letters[seg] += tone * np.interp(ts, frame_t, mask[int(round(f * NFFT / SR))])
+
+# a hall-ish reverb on the low partials only (on the letters it would smear them to the right)
+ir = rng.standard_normal(int(2.0 * SR)) * np.exp(-np.arange(int(2.0 * SR)) / SR / 0.5)
 wet = fftconvolve(low, ir)[:n]
-y = low + 0.2 * wet * np.sqrt((low**2).mean() / (wet**2).mean()) + 0.3 * norm(letters)
+y = low + 0.3 * wet * np.sqrt((low**2).mean() / (wet**2).mean()) + letters
+norm = lambda x: x / np.abs(x).max()
 y = 0.89 * norm(y * fade(n, 50))
 wavfile.write(f"{OUT}.wav", SR, (y * 32767).astype(np.int16))
 
@@ -100,8 +103,9 @@ wavfile.write(f"{OUT}.wav", SR, (y * 32767).astype(np.int16))
 _, _, S = stft(y, SR, nperseg=NFFT, noverlap=NFFT - HOP)
 P = np.abs(S[:, :n_frames]) ** 2
 Ps = uniform_filter1d(P, 15, axis=0)
-inside = Ps[band][mask[band] > 0.5].mean()
-outside = Ps[band][mask[band] < 0.05].mean()
+check = band & (freqs > F_LO + 500)  # leave out where that averaging spreads the guitar body below F_LO
+inside = Ps[check][mask[check] > 0.5].mean()
+outside = Ps[check][mask[check] < 0.05].mean()
 ratio_db = 10 * np.log10(inside / outside)
 assert ratio_db > 15, f"text barely visible in spectrogram ({ratio_db:.1f} dB)"
 print(f"text/background contrast: {ratio_db:.1f} dB")
