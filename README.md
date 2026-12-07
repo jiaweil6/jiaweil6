@@ -6,14 +6,7 @@
 
 # **Hi, I'm David**
 
-I study Electrical & Computer Engineering and Music Technology at Carnegie Mellon. I work on audio signal processing and machine learning for music.
-
-- 🌐 [davidliu.io](https://davidliu.io)
-- 🎓 TA for [Intro to Computer Music](https://www.cs.cmu.edu/~15322/course/home.html) with Prof. Chris Donahue
-- 🎧 [ThirdDeck](https://github.com/jiaweil6/ThirdDeck): AI-made DJ transitions
-- 🎹 [Piano Genie styles](https://github.com/jiaweil6/piano-genie-styles): Piano Genie in jazz and J-pop ([demo](https://davidliu.io/piano-genie-styles/demo/))
-- 🔊 [browseraudio](https://github.com/jiaweil6/browseraudio): audio for in-browser Python
-- 🎛️ [Senior capstone](https://davidliu.io/bxa-capstone/): machine learning that tunes classic audio filters
+I study Electrical & Computer Engineering and Music Technology at Carnegie Mellon in Pittsburgh. I work on audio signal processing and machine learning for music. More at [davidliu.io](https://davidliu.io).
 
 ### ▶ My last year of commits
 
