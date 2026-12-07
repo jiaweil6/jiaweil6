@@ -11,11 +11,9 @@
 I'm an undergrad at Carnegie Mellon in the BESA program, studying **Electrical & Computer Engineering** and **Music Technology** (class of 2027). As a musician, engineer and researcher, I'm interested in how technology can help people become a more creative version of themselves. On the engineering side, that mostly means signal processing, especially signals sampled at 44.1 kHz.
 
 - 🎓 I'm a TA for [**Intro to Computer Music**](https://www.cs.cmu.edu/~15322/course/home.html) with Prof. Chris Donahue. Over summer 2026 I co-developed the course's rebuild from Nyquist to Python, including its [interactive textbook](https://www.cs.cmu.edu/~15322/book/index.html) where students hear and see DSP live in the browser, and I wrote [browseraudio](https://github.com/jiaweil6/browseraudio) to make that possible.
-- 🤖 I work on **machine learning for music**: steering a music diffusion model to write DJ transitions ([ThirdDeck](https://github.com/jiaweil6/ThirdDeck)), fine-tuning Piano Genie to play jazz and J-pop ([code](https://github.com/jiaweil6/piano-genie-styles) · [web demo](https://davidliu.io/piano-genie-styles/demo/)), and, for my [BXA capstone](https://davidliu.io/bxa-capstone/), teaching machine learning to tune the feedback (IIR) filters behind classic audio effects.
+- 🤖 I work on **machine learning for music**: steering a music diffusion model to write DJ transitions ([ThirdDeck](https://github.com/jiaweil6/ThirdDeck)), fine-tuning Piano Genie to play jazz and J-pop ([code](https://github.com/jiaweil6/piano-genie-styles) · [web demo](https://davidliu.io/piano-genie-styles/demo/)), and, for my [senior capstone projec](https://davidliu.io/bxa-capstone/), teaching machine learning to tune the feedback (IIR) filters behind classic audio effects.
 - 🔊 **Interests:** audio signal processing · generative music · machine learning · electroacoustics
 - 🛠️ **Tools:** Python · PyTorch · C · MATLAB · JavaScript · Max/MSP · Logic · Ableton · Pro Tools
-- 🏸 **Off the clock:** president of CMU Badminton and a founding member of the CMU Audio Engineering Society. I'm also a single-digit-handicap golfer and a V2–4 climber.
-- 🗣️ English and Chinese (native), Korean (conversational)
 
 ### ▶ Now playing: my last year of commits
 
