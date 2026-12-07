@@ -6,7 +6,7 @@
   <sub>This is my name as a sound. <a href="https://davidliu.io/listen/"><b>▶ Play it in the listening room</b></a> (<a href="spectrogram/make_name.py">how it's made</a>)</sub>
 </p>
 
-### Hi, I'm David
+# **Hi, I'm David**
 
 I'm an undergrad at Carnegie Mellon in the BESA program, studying **Electrical & Computer Engineering** and **Music Technology** (class of 2027). As a musician, engineer and researcher, I'm interested in how technology can help people become a more creative version of themselves. On the engineering side, that mostly means signal processing, especially signals sampled at 44.1 kHz.
 
