@@ -19,17 +19,3 @@ I study **Electrical & Computer Engineering + Music Technology** (BXA) at Carneg
 </p>
 
 <p align="center"><sub>Each week is an eighth note and each weekday presses one of Piano Genie's eight buttons. A GitHub Action redraws it every day. <a href="https://davidliu.io/listen/"><b>▶ Hear Piano Genie play it</b></a> in my jazz style mode.</sub></p>
-
-### 🎚️ The rack
-
-| | Project | What it does |
-|---|---|---|
-| 🎧 | [**ThirdDeck**](https://github.com/jiaweil6/ThirdDeck) | Steers Stable Audio 3 to write DJ transitions between two songs, keeping the beat and handing off the key. [Demo](https://davidliu.io/ThirdDeck/) |
-| 🎹 | [**max-genie**](https://github.com/jiaweil6/max-genie) | Piano Genie in Max/MSP: play piano with eight keys, arranged live as classical, jazz or J-pop |
-| 🎼 | [**piano-genie-styles**](https://github.com/jiaweil6/piano-genie-styles) | Hot-swappable style decoders for one frozen Piano Genie model |
-| 🔊 | [**browseraudio**](https://github.com/jiaweil6/browseraudio) | Audio I/O for in-browser Python (Pyodide, JupyterLite), on PyPI. [Demo](https://jiaweil6.github.io/browseraudio/) |
-| 👂 | [**ear-training**](https://github.com/jiaweil6/ear-training) | An interval ear trainer web app |
-
-<p align="center">
-  <a href="https://davidliu.io"><img src="https://img.shields.io/badge/davidliu.io-0b0b0b?style=for-the-badge&logo=googlechrome&logoColor=ffb000" alt="davidliu.io"></a>
-</p>
